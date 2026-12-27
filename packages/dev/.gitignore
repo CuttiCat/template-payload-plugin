@@ -1,0 +1,3 @@
+# SQLite (created on first boot)
+/data/*
+!/data/.gitkeep

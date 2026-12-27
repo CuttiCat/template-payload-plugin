@@ -1,0 +1,37 @@
+{
+  "private": true,
+  "name": "@cutticat/payload-my-feature-root",
+  "description": "pnpm workspace for @cutticat/payload-my-feature and its Payload admin playground",
+  "author": "Maksim Victorovich Fomin",
+  "repository": {
+    "type": "git",
+    "url": "https://gitflic.ru/project/cutticat-npm/payload-my-feature"
+  },
+  "homepage": "https://cutticat.com",
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "lint:fix:unsafe": "biome check --write --unsafe .",
+    "lint:md": "markdownlint-cli2 \"*.md\" \"documents/**/*.md\" \"packages/*/README.md\" \"packages/*/documents/**/*.md\"",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "build": "pnpm -r --if-present build",
+    "clean": "pnpm -r --parallel --if-present clean",
+    "typecheck": "pnpm -r --parallel --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:watch": "pnpm -r --if-present test:watch",
+    "test:coverage": "pnpm -r --if-present test:coverage",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "husky": "^9.1.7",
+    "markdownlint-cli2": "^0.18.1"
+  },
+  "license": "MIT"
+}

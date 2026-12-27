@@ -1,0 +1,18 @@
+packages:
+  - packages/*
+
+permissions:
+  esbuild:
+    build: false
+  sharp:
+    build: false
+  tsdown:
+    skills: false
+# The playground gets a copy of the plugin, so the plugin's peers (payload, @payloadcms/ui) resolve
+# to the playground's own instances, not the TypeScript 7 build of the plugin's dev dependencies.
+# pnpm refreshes the copy after `build`.
+syncInjectedDepsAfterScripts:
+  - build
+# Our own packages come from our own CI; the one-day delay guards against third parties.
+minimumReleaseAgeExclude:
+  - "@cutticat/*"
