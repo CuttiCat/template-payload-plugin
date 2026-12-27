@@ -56,13 +56,15 @@ The template has only `plugin/` with the factory and translations. Add the rest 
 
 | Path in `lib/` | What goes there |
 | --- | --- |
-| `plugin/options.ts` | `PluginOptions`, the argument of the factory |
+| `plugin/options.ts` | Options with a schema or functions of their own |
 | `plugin/access.ts` | Who may use the plugin: the rule type and its check |
 | `plugin/handler.ts` | REST endpoint handlers |
 | `core/` | Logic that needs neither the config nor the admin panel, tested in plain Node |
 | `components/server/` | Server components for the import map: `View`, `NavLink`, `Widget` |
 | `components/client/` | Client components that the server ones render |
 | `internal/` | Helpers shared by the modules, not exported |
+
+While `PluginOptions` is just a type, keep it in `plugin.ts`, right above the factory.
 
 A module that outgrows one file becomes a folder with the same name. `tests/` mirrors `lib/`.
 
