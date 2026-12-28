@@ -1,5 +1,5 @@
+import { generatePageMetadata, RootPage } from "@payloadcms/next/views"
 import type { Metadata } from "next"
-import { RootPage, generatePageMetadata } from "@payloadcms/next/views"
 import config from "@payload-config"
 import { importMap } from "../importMap.js"
 

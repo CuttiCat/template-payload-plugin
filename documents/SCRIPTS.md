@@ -29,8 +29,9 @@ Package-specific commands (`dev`, `generate:importmap`, …): `cd` into the pack
 
 ## Linting and formatting
 
-Uses [Biome](https://biomejs.dev/) at the git root. Biome's Markdown formatter is off:
-markdownlint (`.markdownlint.json`) owns Markdown.
+Uses [Biome](https://biomejs.dev/) at the git root for style checks, formatting and import order.
+The style rules it enforces are listed in [STYLE_GUIDE.md](./STYLE_GUIDE.md#checked-by-tools).
+Biome's Markdown formatter is off: markdownlint (`.markdownlint.json`) owns Markdown.
 
 ### `lint`
 
@@ -59,7 +60,7 @@ markdownlint-cli2 "*.md" "documents/**/*.md" "packages/*/README.md" "packages/*/
 pnpm run lint:fix
 ```
 
-**Description**: Automatically fixes safe issues  
+**Description**: Automatically fixes safe issues and sorts imports  
 **Command**: `biome check --write .`
 
 ### `lint:fix:unsafe`

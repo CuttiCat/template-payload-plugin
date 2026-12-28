@@ -18,7 +18,21 @@
     "enabled": true,
     "actions": {
       "source": {
-        "organizeImports": "off"
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ":NODE:",
+              [":PACKAGE:", "!@cutticat/**"],
+              "@cutticat/**",
+              "#*/**",
+              "../*/**",
+              "../*",
+              "./*/**",
+              "./*"
+            ]
+          }
+        }
       }
     }
   },
@@ -44,13 +58,85 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
+      "correctness": {
+        "useImportExtensions": "error"
+      },
       "style": {
-        "noNonNullAssertion": "off"
+        "noNonNullAssertion": "off",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["../../**"],
+                "message": "Import through #/ instead of stacking ../"
+              }
+            ]
+          }
+        },
+        "useConsistentArrowReturn": "error",
+        "useErrorCause": "warn",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "strictCase": false,
+            "filenameCases": ["kebab-case", "PascalCase"]
+          }
+        },
+        "useNodeAssertStrict": "error"
       },
       "suspicious": {
         "noExplicitAny": "warn",
         "noControlCharactersInRegex": "off"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/lib/**/index.ts"],
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": {
+              "level": "on",
+              "options": {
+                "groups": ["./*/**", ":BLANK_LINE:", "./*"]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/dev/**"],
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": {
+              "level": "on",
+              "options": {
+                "groups": [
+                  ":NODE:",
+                  [":PACKAGE:", "!@cutticat/**", "!@payload-config"],
+                  "@cutticat/**",
+                  ["@payload-config", "#*/**", ":ALIAS:"],
+                  "../*/**",
+                  "../*",
+                  "./*/**",
+                  "./*"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useImportExtensions": "off"
+          }
+        }
+      }
+    }
+  ]
 }

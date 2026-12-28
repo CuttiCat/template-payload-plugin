@@ -47,8 +47,11 @@ Package layout lives next to the code:
 
 ## Configuration
 
-- **biome.json** — lint and format at the git root; ignores generated `importMap.js`,
-  `next-env.d.ts`, and Payload `types.ts` files; Markdown formatter off, markdownlint owns `.md`
+- **biome.json** — lint, format and import order at the git root; the rules it enforces are
+  listed in [STYLE_GUIDE.md](STYLE_GUIDE.md#checked-by-tools). Ignores generated `importMap.js`,
+  `next-env.d.ts`, and Payload `types.ts` files. `packages/dev` is a Next.js app: it has its own
+  import groups for `@/` and `@payload-config` and may omit file extensions. Markdown formatter
+  off, markdownlint owns `.md`
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
   [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
 - **gitflic-ci.yaml** — lint → test/build → publish `@cutticat/payload-my-feature` on git tag
